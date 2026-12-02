@@ -1,0 +1,33 @@
+name: Backup Programado de Base de Datos
+
+on:
+  schedule:
+    # Ejecución automática todos los días a las 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup-postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar cliente PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Ejecutar script de backup
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          chmod +x scripts/backup-db.sh
+          ./scripts/backup-db.sh
+
+      - name: Guardar artefacto de respaldo (retención 7 días)
+        uses: actions/upload-artifact@v4
+        with:
+          name: backup-clinivet-${{ github.run_number }}
+          path: backups/clinivet_arias_*.sql.gz
+          retention-days: 7

@@ -65,8 +65,13 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
                                 "/v3/api-docs/**",
-                                "/api-docs/**"
+                                "/api-docs/**",
+                                "/actuator/health",
+                                "/actuator/info"
                         ).permitAll()
+
+                        // Endpoints de monitoreo y métricas (exclusivo Administrador)
+                        .requestMatchers("/actuator/**").hasRole("ADMINISTRADOR")
 
                         // Endpoints exclusivos de Administración (RF-03, APF2 Tabla 40)
                         .requestMatchers("/api/admin/**").hasRole("ADMINISTRADOR")
