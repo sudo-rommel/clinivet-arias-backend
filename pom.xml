@@ -67,6 +67,16 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!--
+            spring-boot-starter-actuator
+            Expone endpoints de salud (/actuator/health), métricas (/actuator/metrics)
+            e información del sistema para monitoreo de rendimiento.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- ── CAPA DE DATOS / DAO ───────────────────────────────── -->
 
         <!--
