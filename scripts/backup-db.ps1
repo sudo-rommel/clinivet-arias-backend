@@ -1,4 +1,4 @@
-﻿# Script de respaldo automatizado de PostgreSQL para Windows (Clinivet Arias)
+# Script de respaldo automatizado de PostgreSQL para Windows (Clinivet Arias)
 # Requiere la variable de entorno DATABASE_URL y pg_dump en el PATH.
 
 param(

@@ -84,6 +84,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/inventario/**")
                         .hasAnyRole("ADMINISTRADOR", "ENCARGADO_INVENTARIO")
 
+                        // Endpoints de Reportes Excel (Épica 6)
+                        .requestMatchers("/api/reportes/**")
+                        .hasAnyRole("ADMINISTRADOR", "VETERINARIO", "ENCARGADO_INVENTARIO", "RECEPCIONISTA")
+
                         // Endpoints de Citas, Propietarios, Mascotas, Veterinarios y Almacenamiento (Admin, Recepción y Veterinario)
                         .requestMatchers("/api/citas/**", "/citas/**", "/api/propietarios/**", "/propietarios/**", "/api/mascotas/**", "/mascotas/**", "/api/veterinarios/**", "/api/storage/**", "/storage/**")
                         .hasAnyRole("ADMINISTRADOR", "RECEPCIONISTA", "VETERINARIO")
